@@ -1,63 +1,147 @@
-# Sudan War: Data Analysis Project
+# Sudan Humanitarian Crisis Intelligence
 
-## Overview
+**An Integrated Data Analytics Project on the Humanitarian Impact of the War in Sudan (2023–Present)**
 
-This project explores the humanitarian impact of the ongoing war in Sudan through data analysis, focusing on internal displacement, population returns, and conflict-related events.
+## Project Overview
 
-The project aims to transform humanitarian data from multiple sources into structured datasets and meaningful insights using data cleaning, statistical analysis, and data visualization techniques.
+The war in Sudan, which began in April 2023, has triggered a severe humanitarian crisis involving widespread displacement, food insecurity, and escalating conflict-related incidents.
+
+This project aims to transform fragmented humanitarian and conflict datasets into an integrated analytical framework using Microsoft Power BI.
+
+By combining data from three major sources, the project provides a multidimensional view of the humanitarian situation across Sudanese states, supporting data-driven exploration of conflict dynamics, population displacement, returns, and food insecurity.
 
 ## Research Objectives
 
-- Analyze displacement trends across Sudan from April 2023 to 2026.
-- Examine population return patterns and their changes over time.
-- Identify the geographical distribution of displacement and returns.
-- Explore the relationship between conflict intensity and population displacement.
-- Integrate information from multiple humanitarian data sources.
+- Analyze the geographical and temporal distribution of conflict events.
+- Examine patterns and trends in internal displacement and population returns.
+- Assess acute food insecurity across Sudan using IPC classification data.
+- Compare humanitarian indicators across Sudanese states.
+- Integrate multiple datasets into a unified analytical model.
 
 ## Data Sources
 
-The project draws upon information published by:
+The project integrates three primary data sources:
 
-- **International Organization for Migration (IOM):** Displacement Tracking Matrix (DTM) datasets.
-- **Human Rights Watch (HRW):** Reports documenting conflict-related events and human rights violations.
-- **Yale Humanitarian Research Lab (Yale HRL):** Research and satellite-based assessments of conflict impacts.
+| Source | Data Coverage |
+|---|---|
+| Yale Humanitarian Research Lab (Yale HRL) | Conflict events, indicators, and military developments |
+| International Organization for Migration (IOM – DTM) | Internal displacement and returns |
+| Integrated Food Security Phase Classification (IPC) | Acute food insecurity and population distribution by phase |
+
+Original datasets were collected, reviewed, cleaned, and prepared for analytical use.
+
+## Data Preparation & Modeling
+
+The datasets underwent preparation and standardization processes to improve consistency and analytical reliability.
+
+Key processes included:
+
+- Standardization of geographical names and administrative identifiers.
+- Data cleaning and handling of missing values.
+- Chronological organization of displacement and return snapshots.
+- Harmonization of state-level identifiers using State P-Codes.
+- Preparation of separate fact tables for different analytical subjects.
+- Development of relationships between fact tables and shared dimensions.
+
+The model avoids forced locality-level matching across sources where administrative identifiers are not reliably consistent.
+
+## Dashboard Structure
+
+The Power BI report consists of five interactive pages:
+
+### 1. Executive Overview
+A consolidated overview of key humanitarian indicators, providing a high-level view of conflict, displacement, returns, and food insecurity.
+
+### 2. Conflict & Security
+Explores conflict events, conflict indicators, military developments, temporal trends, and event classifications.
+
+### 3. Displacement & Returns
+Examines displacement and return patterns through historical snapshots and geographical comparisons.
+
+### 4. Food Security – IPC
+Analyzes acute food insecurity across different IPC analysis rounds, periods, states, and localities, including Phase 3+ indicators and population distributions.
+
+### 5. State Comparison
+Provides a comparative view of humanitarian indicators across Sudanese states, focusing on displacement and food insecurity.
+
+## Data Model
+
+The project uses a structured analytical model consisting of nine tables:
+
+**Dimension Tables**
+- DimState
+- DimEventSources
+
+**Fact Tables**
+- FactConflictEvents
+- FactConflictIndicators
+- FactMilitaryDevelopments
+- FactIPC
+- FactDisplacement
+- FactReturns
+
+**Measures Table**
+- _Measures
+
+The model contains nine relationships and 19 DAX measures.
 
 ## Tools & Technologies
 
-- Microsoft Excel – Data cleaning, organization, and preliminary analysis.
-- Microsoft Power BI – Data visualization and interactive dashboards.
-- Data analysis and statistical techniques.
+- Microsoft Power BI Desktop (PBIP)
+- Power Query (M)
+- DAX (Data Analysis Expressions)
+- Microsoft Excel
+- Git & GitHub
 
-## Project Progress
+## Project Structure
 
-**Phase 1 – IOM Data Analysis**
+```text
+Sudan-Humanitarian-Crisis-Intelligence/
+│
+├── Sudan_Humanitarian_Crisis_Intelligence.pbip
+├── Sudan_Humanitarian_Crisis_Intelligence.Report/
+├── Sudan_Humanitarian_Crisis_Intelligence.SemanticModel/
+│
+├── DataSources/
+│   ├── Yale HRL Conflict Events Dataset.xlsx
+│   ├── IPC Food Insecurity Dataset.xlsx
+│   ├── IOM Displacement and Return Dataset.xlsx
+│   └── Sudan_States.csv
+│
+├── DAX_Measures_Reference.dax
+├── project_inventory.json
+├── README.md
+├── README_AR.md
+└── .gitignore
+```
 
-- Collection and preparation of displacement datasets.
-- Collection and preparation of population return datasets.
-- Data cleaning and standardization.
-- Exploratory analysis and trend calculations.
+## How to Open the Project
 
-**Phase 2 – Conflict Events Analysis**
+1. Download or clone this repository.
+2. Keep the project folders and `DataSources` directory together.
+3. Open the `.pbip` file using Power BI Desktop.
+4. If necessary, update the `pDataFolder` parameter to point to the local `DataSources` directory.
+5. Select **Close & Apply** and refresh the data.
+6. If desired, import the included custom theme through Power BI's Themes menu.
 
-- Extracting structured conflict-related events from HRW and Yale reports.
-- Organizing events by date and geographical location.
+An initial data refresh is required because the project does not include a cached data file.
 
-**Phase 3 – Data Integration & Analysis**
+## Data Limitations & Interpretation
 
-- Integrating displacement, return, and conflict datasets.
-- Exploring relationships between conflict intensity and population movements.
+- Yale HRL records may contain observation dates rather than confirmed incident dates. The `DateType` field should be considered when interpreting temporal trends.
+- IPC records represent different analysis rounds and projection periods. These should not be aggregated indiscriminately.
+- Displacement and return datasets have independent snapshot sequences and should not be assumed to represent identical reporting periods.
+- Administrative locality boundaries and identifiers may differ between sources. Geographic integration is therefore performed at the state level using State P-Codes.
+- Missing values are kept distinct from zero to avoid misleading interpretations.
 
-**Phase 4 – Visualization & Reporting**
+## Project Purpose
 
-- Developing interactive Power BI dashboards.
-- Documenting findings, limitations, and conclusions.
+This project demonstrates the application of data analytics, data modeling, and business intelligence techniques to a real-world humanitarian crisis.
 
-## Project Status
+It also highlights how publicly available humanitarian information can be transformed into structured datasets and interactive analytical tools.
 
-Work in Progress.
+---
 
-This repository documents the analytical methodology, project development, and visual outputs. Original source datasets are not redistributed here.
+**Project Category:** Data Analytics | Humanitarian Intelligence | Business Intelligence
 
-## Author
-
-An independent data analysis project developed to demonstrate practical skills in data collection, data cleaning, exploratory analysis, and data visualization.
+**Primary Tool:** Microsoft Power BI
