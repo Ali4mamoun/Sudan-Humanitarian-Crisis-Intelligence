@@ -1,0 +1,95 @@
+// Sudan Humanitarian Crisis Intelligence — core DAX measures
+// Measures are already embedded in the _Measures table TMDL.
+
+// Format: #,##0
+IDPs (Latest Snapshot) =
+VAR LatestSnapshot = CALCULATE(MAX(FactDisplacement[SnapshotNumber]), REMOVEFILTERS(FactDisplacement), REMOVEFILTERS(DimState))
+RETURN CALCULATE(SUM(FactDisplacement[IDPIndividuals]), FactDisplacement[SnapshotNumber] = LatestSnapshot)
+
+// Format: #,##0
+Returnees (Latest Snapshot) =
+VAR LatestSnapshot = CALCULATE(MAX(FactReturns[SnapshotNumber]), REMOVEFILTERS(FactReturns), REMOVEFILTERS(DimState))
+RETURN CALCULATE(SUM(FactReturns[TotalReturnedIndividuals]), FactReturns[SnapshotNumber] = LatestSnapshot)
+
+// Format: dd mmm yyyy
+Latest IDP Snapshot Date =
+CALCULATE(MAX(FactDisplacement[CollectionDate]), REMOVEFILTERS(FactDisplacement), REMOVEFILTERS(DimState))
+
+// Format: dd mmm yyyy
+Latest Return Snapshot Date =
+CALCULATE(MAX(FactReturns[CollectionDate]), REMOVEFILTERS(FactReturns), REMOVEFILTERS(DimState))
+
+// Format: #,##0
+IDP Individuals (Selected Snapshot) =
+SUM(FactDisplacement[IDPIndividuals])
+
+// Format: #,##0
+Returnees (Selected Snapshot) =
+SUM(FactReturns[TotalReturnedIndividuals])
+
+// Format: #,##0
+Conflict Events =
+DISTINCTCOUNT(FactConflictEvents[EventID])
+
+// Format: #,##0
+Conflict Fatalities Reported =
+SUM(FactConflictEvents[Fatalities])
+
+// Format: #,##0
+Conflict Indicators =
+COUNTROWS(FactConflictIndicators)
+
+// Format: #,##0
+Military Development Records =
+COUNTROWS(FactMilitaryDevelopments)
+
+// Format: #,##0
+IPC People Phase 3+ =
+VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+RETURN CALCULATE(SUM(FactIPC[Phase3Plus]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+
+// Format: #,##0
+IPC Population Analyzed =
+VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+RETURN CALCULATE(SUM(FactIPC[PopulationAnalyzed]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+
+// Format: 0.00%
+IPC Phase 3+ Rate =
+DIVIDE([IPC People Phase 3+], [IPC Population Analyzed])
+
+// Format: dd mmm yyyy
+IPC Selected Analysis Date =
+VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+RETURN CALCULATE(MAX(FactIPC[AnalysisDate]), FactIPC[AnalysisRound] = Rnd)
+
+// Format: #,##0
+IPC Phase 1 People =
+VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+RETURN CALCULATE(SUM(FactIPC[Phase1]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+
+// Format: #,##0
+IPC Phase 2 People =
+VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+RETURN CALCULATE(SUM(FactIPC[Phase2]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+
+// Format: #,##0
+IPC Phase 3 People =
+VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+RETURN CALCULATE(SUM(FactIPC[Phase3]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+
+// Format: #,##0
+IPC Phase 4 People =
+VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+RETURN CALCULATE(SUM(FactIPC[Phase4]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+
+// Format: #,##0
+IPC Phase 5 People =
+VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+RETURN CALCULATE(SUM(FactIPC[Phase5]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")

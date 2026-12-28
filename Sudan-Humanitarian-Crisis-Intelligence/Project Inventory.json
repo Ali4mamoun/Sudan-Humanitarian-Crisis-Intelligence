@@ -1,0 +1,49 @@
+{
+  "project": "Sudan_Humanitarian_Crisis_Intelligence",
+  "pages": [
+    {
+      "name": "ReportSectionbce059749d61c1c247c303d0",
+      "displayName": "Executive Overview",
+      "visualCount": 8
+    },
+    {
+      "name": "ReportSection981f1875779561e79585a2ae",
+      "displayName": "Conflict & Security",
+      "visualCount": 9
+    },
+    {
+      "name": "ReportSection0c2d35f5f278a229db5ba41d",
+      "displayName": "Displacement & Returns",
+      "visualCount": 9
+    },
+    {
+      "name": "ReportSection06bc08727282338190e918ff",
+      "displayName": "Food Security – IPC",
+      "visualCount": 10
+    },
+    {
+      "name": "ReportSectione27531cde8754570f1e0cad2",
+      "displayName": "State Comparison",
+      "visualCount": 4
+    }
+  ],
+  "tables": [
+    "DimState",
+    "DimEventSources",
+    "FactConflictEvents",
+    "FactConflictIndicators",
+    "FactMilitaryDevelopments",
+    "FactIPC",
+    "FactDisplacement",
+    "FactReturns",
+    "_Measures"
+  ],
+  "relationships": 9,
+  "dataSources": {
+    "Yale HRL Conflict Events Dataset (2).xlsx": 110905,
+    "IPC Food Insecurity Dataset.xlsx": 378841,
+    "IOM Displacement and Return Dataset.xlsx": 825977
+  },
+  "defaultDataFolder": "C:/Sudan_Humanitarian_Crisis_Intelligence/DataSources",
+  "measureCount": 19
+}
