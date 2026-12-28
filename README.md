@@ -144,4 +144,4 @@ It also highlights how publicly available humanitarian information can be transf
 
 **Project Category:** Data Analytics | Humanitarian Intelligence | Business Intelligence
 
-**Primary Tools:** Microsoft Power BI, Microsoft Excel, and Ptyhon.
+**Primary Tools:** Microsoft Power BI, Microsoft Excel, and Python.
