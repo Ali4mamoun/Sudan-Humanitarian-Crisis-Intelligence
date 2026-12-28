@@ -1,0 +1,166 @@
+/// Yale HRL conflict event records. Interpret StartDate together with DateType.
+table FactConflictEvents
+	lineageTag: d652fb91-26ea-4447-af7c-0a2adab7cbb3
+
+	column EventID
+		dataType: string
+		isKey
+		lineageTag: d130c476-d272-40e1-96a6-a29fe7ddfc5b
+		summarizeBy: none
+		sourceColumn: EventID
+
+	column SourceID
+		dataType: string
+		lineageTag: e572ee52-c780-4b50-a16f-0abd0564a9fb
+		summarizeBy: none
+		sourceColumn: SourceID
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8fbef50d-d8b0-43cc-9437-bccba43b1bf3
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: 6d9663f5-028f-48db-8f4f-225ccb2dade2
+			defaultHierarchy: LocalDateTable_5f48c54e-8865-4bea-b037-f4cca3871dcb.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cdfd167a-cd81-4240-a351-3c4352482a79
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: e5c78cb3-485e-4e57-bcf3-64dc3cc5cedc
+			defaultHierarchy: LocalDateTable_595c724e-3c90-43c2-a350-8204f0c13489.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateType
+		dataType: string
+		lineageTag: 8acc9597-c329-4207-9beb-17d519ea20d1
+		summarizeBy: none
+		sourceColumn: DateType
+
+	column ObservationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 42bc8270-1f38-4aa3-9252-d04570093d0d
+		summarizeBy: none
+		sourceColumn: ObservationDate
+
+		variation Variation
+			isDefault
+			relationship: 855babbd-5e13-49c5-8f32-5435265698af
+			defaultHierarchy: LocalDateTable_fceaa94a-c06f-459f-909b-05cd1028df38.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column State
+		dataType: string
+		lineageTag: 03ec52d1-20f9-4795-af9f-867d9d64413a
+		summarizeBy: none
+		sourceColumn: State
+
+	column StatePCode
+		dataType: string
+		isHidden
+		lineageTag: d5ff311e-34b9-41e4-8dec-84d306069ef1
+		summarizeBy: none
+		sourceColumn: StatePCode
+
+	column OriginalLocality
+		dataType: string
+		lineageTag: 24cc39fb-0045-42d8-8754-cbd2822ad16b
+		summarizeBy: none
+		sourceColumn: OriginalLocality
+
+	column Location
+		dataType: string
+		lineageTag: 9a0686fe-4525-402b-937d-5e6e5dc83dd0
+		summarizeBy: none
+		sourceColumn: Location
+
+	column ADM2Locality
+		dataType: string
+		lineageTag: 558b63bc-b0e5-4cf0-9466-fd286fa61c31
+		summarizeBy: none
+		sourceColumn: ADM2Locality
+
+	column LocalityPCode
+		dataType: string
+		isHidden
+		lineageTag: 0c983002-f3de-43c0-9036-68f7a27a4459
+		summarizeBy: none
+		sourceColumn: LocalityPCode
+
+	column LocalityMatchStatus
+		dataType: string
+		lineageTag: acdccff1-4171-4b8f-b38b-0827d456942c
+		summarizeBy: none
+		sourceColumn: LocalityMatchStatus
+
+	column EventType
+		dataType: string
+		lineageTag: 86c70201-7a5d-4996-bef6-db9cbaad7107
+		summarizeBy: none
+		sourceColumn: EventType
+
+	column Actor
+		dataType: string
+		lineageTag: 37f5ef7a-a897-455c-8ca7-31ffd0ab1d31
+		summarizeBy: none
+		sourceColumn: Actor
+
+	column Target
+		dataType: string
+		lineageTag: 2c4dcfae-d6eb-4939-b12d-9aa90b0ef8f8
+		summarizeBy: none
+		sourceColumn: Target
+
+	column Details
+		dataType: string
+		lineageTag: bd54941d-ecfe-4b29-9c2b-e6bf40b1c76e
+		summarizeBy: none
+		sourceColumn: Details
+
+	column Fatalities
+		dataType: double
+		lineageTag: 369c9ba4-910a-4305-bb2e-3dba0c3ef0bc
+		summarizeBy: sum
+		sourceColumn: Fatalities
+
+		annotation SummarizationSetBy = Automatic
+
+	column Injuries
+		dataType: double
+		lineageTag: 628abde4-5b18-4d50-865c-98285e90d2ca
+		summarizeBy: sum
+		sourceColumn: Injuries
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactConflictEvents = m
+		mode: import
+		source =
+				let
+					    SourceWorkbook = Excel.Workbook(File.Contents(pDataFolder & "/" & "Yale HRL Conflict Events Dataset (2).xlsx"), null, true),
+					    SelectedSheet = SourceWorkbook{[Item="Conflict Events", Kind="Sheet"]}[Data],
+					    PromotedHeaders = Table.PromoteHeaders(SelectedSheet, [PromoteAllScalars=true]),
+					    RenamedColumns = Table.RenameColumns(PromotedHeaders, {{"Event_ID", "EventID"}, {"Source ID", "SourceID"}, {"Start Date", "StartDate"}, {"End Date", "EndDate"}, {"Date Type", "DateType"}, {"Observation Date", "ObservationDate"}, {"State Pcode", "StatePCode"}, {"Original Locality (as supplied)", "OriginalLocality"}, {"ADM2 Locality", "ADM2Locality"}, {"Locality Pcode", "LocalityPCode"}, {"Locality Match Status", "LocalityMatchStatus"}, {"Event Type", "EventType"}}, MissingField.Ignore),
+					    TypedColumns = Table.TransformColumns(RenamedColumns, {{"EventID", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"SourceID", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"DateType", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"State", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"StatePCode", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"OriginalLocality", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Location", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"ADM2Locality", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"LocalityPCode", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"LocalityMatchStatus", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"EventType", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Actor", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Target", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Details", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"StartDate", each fnExcelDate(_), type date}, {"EndDate", each fnExcelDate(_), type date}, {"ObservationDate", each fnExcelDate(_), type date}, {"Fatalities", each fnNumber(_), type number}, {"Injuries", each fnNumber(_), type number}}, null, MissingField.Ignore),
+					    Final = TypedColumns
+					in
+					    Final
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

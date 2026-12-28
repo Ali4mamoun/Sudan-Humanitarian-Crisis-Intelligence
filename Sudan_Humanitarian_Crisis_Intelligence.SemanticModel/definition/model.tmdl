@@ -1,0 +1,42 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DimEventSources","DimState","FactConflictEvents","FactConflictIndicators","FactDisplacement","FactIPC","FactMilitaryDevelopments","FactReturns","pDataFolder","fnExcelDate","fnNumber"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimEventSources
+ref table DimState
+ref table FactConflictEvents
+ref table FactConflictIndicators
+ref table FactDisplacement
+ref table FactIPC
+ref table FactMilitaryDevelopments
+ref table FactReturns
+ref table _Measures
+ref table DateTableTemplate_210564d5-6263-4657-bf03-e8bdb927a41a
+ref table LocalDateTable_ed3d8eca-4fc2-4a00-a649-14e7c8716737
+ref table LocalDateTable_5f48c54e-8865-4bea-b037-f4cca3871dcb
+ref table LocalDateTable_595c724e-3c90-43c2-a350-8204f0c13489
+ref table LocalDateTable_fceaa94a-c06f-459f-909b-05cd1028df38
+ref table LocalDateTable_5377b8b0-40d8-4c69-95ac-70f846002c10
+ref table LocalDateTable_0315b4cf-7631-4eca-9f0e-f170bf5eb583
+ref table LocalDateTable_447eeaef-465f-4eef-a6ea-a38b43064999
+ref table LocalDateTable_34ea4798-0bec-4cdd-9db8-8812a10943e1
+ref table LocalDateTable_57131499-df93-4a80-b7d3-6c760e5f81a7
+ref table LocalDateTable_13d24f08-e4b8-451d-93f5-143d4eb7f730
+ref table LocalDateTable_f36c0eaf-6cd6-4edf-af64-d6ac6c0bedae
+ref table LocalDateTable_7599f520-8848-409c-8bc1-54ee6e62304a
+ref table LocalDateTable_24fca6fc-2a7e-421b-be5e-2e162101e25d
+ref table LocalDateTable_419770ef-2559-42e2-bc62-37f9c5956fea
+ref table LocalDateTable_18ffea84-e25c-4ec1-a9ef-698f2eb61e7e
+
+ref cultureInfo en-US
+

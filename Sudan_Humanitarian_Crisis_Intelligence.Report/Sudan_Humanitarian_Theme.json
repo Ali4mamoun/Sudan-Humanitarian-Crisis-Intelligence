@@ -1,0 +1,59 @@
+{
+  "name": "Sudan Humanitarian Intelligence",
+  "dataColors": [
+    "#0B7285",
+    "#E07A35",
+    "#C94C4C",
+    "#438A70",
+    "#8B6FB1",
+    "#D4A72C",
+    "#597A9B",
+    "#B06B5B"
+  ],
+  "background": "#F3F6F8",
+  "foreground": "#172B3A",
+  "tableAccent": "#0B7285",
+  "good": "#438A70",
+  "neutral": "#D4A72C",
+  "bad": "#C94C4C",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 12,
+            "color": {
+              "solid": {
+                "color": "#172B3A"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DCE4EA"
+              }
+            },
+            "radius": 8
+          }
+        ]
+      }
+    }
+  }
+}

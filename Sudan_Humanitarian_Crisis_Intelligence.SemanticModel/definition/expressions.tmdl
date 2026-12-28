@@ -1,0 +1,13 @@
+expression pDataFolder = "D:\SudanPBIP\DataSources" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 720137f4-140a-4c42-a71f-a1352796145e
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression fnExcelDate = (x as any) as nullable date => if x = null then null else try Date.From(x) otherwise null
+	lineageTag: 570c38a9-0e15-4ba9-a8fc-04f1bf973f85
+
+expression fnNumber = (x as any) as nullable number => if x = null then null else let t = Text.Trim(Text.From(x)) in if t = "" or Text.Upper(t) = "NAN" or Text.Upper(t) = "NOT AVAILABLE" then null else try Number.From(x) otherwise try Number.FromText(t, "en-US") otherwise null
+	lineageTag: fdd2ea62-7138-4401-93bd-b6cfc10021c5
+

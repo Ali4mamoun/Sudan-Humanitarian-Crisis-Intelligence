@@ -1,0 +1,61 @@
+/// Yale HRL event-source catalogue.
+table DimEventSources
+	lineageTag: c9e33fa7-70c9-482c-adaf-c5acecad7ff0
+
+	column SourceID
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 99f9feb9-995d-43f0-8dc2-abc34c48e8a1
+		summarizeBy: none
+		sourceColumn: SourceID
+
+	column SourceOrganization
+		dataType: string
+		lineageTag: afa33536-9df1-42b8-93ec-a61409c1952c
+		summarizeBy: none
+		sourceColumn: SourceOrganization
+
+	column ReportTitle
+		dataType: string
+		lineageTag: 132bca46-7c31-4c86-a683-ff7eef4d09b3
+		summarizeBy: none
+		sourceColumn: ReportTitle
+
+	column PublicationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 315ed527-87f9-4491-9a52-ad1965f86cd7
+		summarizeBy: none
+		sourceColumn: PublicationDate
+
+		variation Variation
+			isDefault
+			relationship: c77882c9-0a46-4fcb-bb3c-aaa915ed0e4d
+			defaultHierarchy: LocalDateTable_ed3d8eca-4fc2-4a00-a649-14e7c8716737.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SourceURL
+		dataType: string
+		lineageTag: 1c54ba28-bf82-4e7d-8d59-0b8edbbcb0f8
+		summarizeBy: none
+		sourceColumn: SourceURL
+
+	partition DimEventSources = m
+		mode: import
+		source =
+				let
+					    SourceWorkbook = Excel.Workbook(File.Contents(pDataFolder & "/" & "Yale HRL Conflict Events Dataset (2).xlsx"), null, true),
+					    SelectedSheet = SourceWorkbook{[Item="Event Sources", Kind="Sheet"]}[Data],
+					    PromotedHeaders = Table.PromoteHeaders(SelectedSheet, [PromoteAllScalars=true]),
+					    RenamedColumns = Table.RenameColumns(PromotedHeaders, {{"Source ID", "SourceID"}, {"Source Organization", "SourceOrganization"}, {"Report Title", "ReportTitle"}, {"Publication Date", "PublicationDate"}, {"Source URL", "SourceURL"}}, MissingField.Ignore),
+					    TypedColumns = Table.TransformColumns(RenamedColumns, {{"SourceID", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"SourceOrganization", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"ReportTitle", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"SourceURL", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"PublicationDate", each fnExcelDate(_), type date}}, null, MissingField.Ignore),
+					    Final = TypedColumns
+					in
+					    Final
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

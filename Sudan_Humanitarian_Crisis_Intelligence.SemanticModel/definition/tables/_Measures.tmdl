@@ -1,0 +1,140 @@
+table _Measures
+	lineageTag: b82ded6c-4409-40fd-b435-72a8577d3ade
+
+	measure 'IDPs (Latest Snapshot)' = ```
+				VAR LatestSnapshot = CALCULATE(MAX(FactDisplacement[SnapshotNumber]), REMOVEFILTERS(FactDisplacement), REMOVEFILTERS(DimState))
+				RETURN CALCULATE(SUM(FactDisplacement[IDPIndividuals]), FactDisplacement[SnapshotNumber] = LatestSnapshot)
+			```
+		formatString: #,##0
+		lineageTag: 9e44e794-c854-4251-b11e-7284a5c5a83d
+
+	measure 'Returnees (Latest Snapshot)' = ```
+				VAR LatestSnapshot = CALCULATE(MAX(FactReturns[SnapshotNumber]), REMOVEFILTERS(FactReturns), REMOVEFILTERS(DimState))
+				RETURN CALCULATE(SUM(FactReturns[TotalReturnedIndividuals]), FactReturns[SnapshotNumber] = LatestSnapshot)
+			```
+		formatString: #,##0
+		lineageTag: 0283d1f0-8528-4612-b88a-94076538acb2
+
+	measure 'Latest IDP Snapshot Date' = CALCULATE(MAX(FactDisplacement[CollectionDate]),REMOVEFILTERS(FactDisplacement), REMOVEFILTERS(DimState))
+		formatString: dd mmm yyyy
+		lineageTag: 03609ecc-1601-4b30-bd37-e81fd32d18e8
+
+	measure 'Latest Return Snapshot Date' = ```
+				CALCULATE(MAX(FactReturns[CollectionDate]), REMOVEFILTERS(FactReturns), REMOVEFILTERS(DimState))
+			```
+		formatString: dd mmm yyyy
+		lineageTag: 349e72a0-40d3-435b-bb68-282ad4eb6f55
+
+	measure 'IDP Individuals (Selected Snapshot)' = ```
+				SUM(FactDisplacement[IDPIndividuals])
+			```
+		formatString: #,##0
+		lineageTag: 557982d1-bc20-4c9c-9e96-2fec66f438a6
+
+	measure 'Returnees (Selected Snapshot)' = ```
+				SUM(FactReturns[TotalReturnedIndividuals])
+			```
+		formatString: #,##0
+		lineageTag: f7c142d7-6e85-426e-adbb-df9017c8487e
+
+	measure 'Conflict Events' = ```
+				DISTINCTCOUNT(FactConflictEvents[EventID])
+			```
+		formatString: #,##0
+		lineageTag: e63b24da-b7e9-4b18-81a5-b3ec22a62f96
+
+	measure 'Conflict Fatalities Reported' = ```
+				SUM(FactConflictEvents[Fatalities])
+			```
+		formatString: #,##0
+		lineageTag: 8c50423f-2f3a-4a20-aada-cdac8595a135
+
+	measure 'Conflict Indicators' = ```
+				COUNTROWS(FactConflictIndicators)
+			```
+		formatString: #,##0
+		lineageTag: dff8b2ff-ad95-444b-8290-0eb594264699
+
+	measure 'Military Development Records' = ```
+				COUNTROWS(FactMilitaryDevelopments)
+			```
+		formatString: #,##0
+		lineageTag: 3ca7d0b7-8a17-40c2-8504-4faf5fd6aeb1
+
+	measure 'IPC People Phase 3+' = ```
+				VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+				VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+				RETURN CALCULATE(SUM(FactIPC[Phase3Plus]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+			```
+		formatString: #,##0
+		lineageTag: 674efab0-6d58-4f22-b3ea-893328a35625
+
+	measure 'IPC Population Analyzed' =
+			VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+				VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+				RETURN CALCULATE(SUM(FactIPC[PopulationAnalyzed]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+		formatString: #,##0
+		lineageTag: f091c500-dfaf-4158-b2c1-9607829059db
+
+	measure 'IPC Phase 3+ Rate' = ```
+				DIVIDE([IPC People Phase 3+], [IPC Population Analyzed])
+			```
+		formatString: 0.00%
+		lineageTag: 6ac364c1-2cec-4f47-a554-a13c62054ddb
+
+	measure 'IPC Selected Analysis Date' = ```
+				VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+				RETURN CALCULATE(MAX(FactIPC[AnalysisDate]), FactIPC[AnalysisRound] = Rnd)
+			```
+		formatString: dd mmm yyyy
+		lineageTag: 0cb022c7-a446-4253-8b79-392a89a98982
+
+	measure 'IPC Phase 1 People' = ```
+				VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+				VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+				RETURN CALCULATE(SUM(FactIPC[Phase1]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+			```
+		formatString: #,##0
+		lineageTag: 70eeaa8d-b01a-44d4-8965-34ce15ee4842
+
+	measure 'IPC Phase 2 People' = ```
+				VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+				VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+				RETURN CALCULATE(SUM(FactIPC[Phase2]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+			```
+		formatString: #,##0
+		lineageTag: 3f8993da-f808-4971-958e-bae89dfed612
+
+	measure 'IPC Phase 3 People' = ```
+				VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+				VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+				RETURN CALCULATE(SUM(FactIPC[Phase3]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+			```
+		formatString: #,##0
+		lineageTag: b57e8c03-462c-455a-aadc-b2d843c9d458
+
+	measure 'IPC Phase 4 People' = ```
+				VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+				VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+				RETURN CALCULATE(SUM(FactIPC[Phase4]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+			```
+		formatString: #,##0
+		lineageTag: 72076599-44b3-452d-9a3d-0c332f2e0933
+
+	measure 'IPC Phase 5 People' = ```
+				VAR Rnd = SELECTEDVALUE(FactIPC[AnalysisRound], "February 2026")
+				VAR Prd = SELECTEDVALUE(FactIPC[Period], "Current")
+				RETURN CALCULATE(SUM(FactIPC[Phase5]), FactIPC[AnalysisRound] = Rnd, FactIPC[Period] = Prd, FactIPC[AssessmentStatus] = "Assessed")
+			```
+		formatString: #,##0
+		lineageTag: 1f053c4c-10da-4243-bddc-ba38ca61b877
+
+	column Dummy
+		lineageTag: eb87835c-451f-48f4-9689-f9b90afa1ddb
+		isNameInferred
+		sourceColumn: [Dummy]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Dummy", BLANK())
+

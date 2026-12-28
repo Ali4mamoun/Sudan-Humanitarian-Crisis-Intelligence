@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "ba4874e8b432c3dd790e",
+  "position": {
+    "x": 24,
+    "y": 468,
+    "z": 11000,
+    "height": 220,
+    "width": 1232,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactIPC"
+                    }
+                  },
+                  "Property": "State"
+                }
+              },
+              "queryRef": "FactIPC.State",
+              "nativeQueryRef": "State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactIPC"
+                    }
+                  },
+                  "Property": "Locality"
+                }
+              },
+              "queryRef": "FactIPC.Locality",
+              "nativeQueryRef": "Locality"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactIPC"
+                    }
+                  },
+                  "Property": "Period"
+                }
+              },
+              "queryRef": "FactIPC.Period",
+              "nativeQueryRef": "Period"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactIPC"
+                    }
+                  },
+                  "Property": "AssessmentStatus"
+                }
+              },
+              "queryRef": "FactIPC.AssessmentStatus",
+              "nativeQueryRef": "AssessmentStatus"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactIPC"
+                    }
+                  },
+                  "Property": "Phase3Plus"
+                }
+              },
+              "queryRef": "FactIPC.Phase3Plus",
+              "nativeQueryRef": "Phase3Plus"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactIPC"
+                    }
+                  },
+                  "Property": "PopulationAnalyzed"
+                }
+              },
+              "queryRef": "FactIPC.PopulationAnalyzed",
+              "nativeQueryRef": "PopulationAnalyzed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactIPC"
+                    }
+                  },
+                  "Property": "Phase3PlusPct"
+                }
+              },
+              "queryRef": "FactIPC.Phase3PlusPct",
+              "nativeQueryRef": "Phase3PlusPct"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactIPC"
+                  }
+                },
+                "Property": "State"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'IPC Locality Detail'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

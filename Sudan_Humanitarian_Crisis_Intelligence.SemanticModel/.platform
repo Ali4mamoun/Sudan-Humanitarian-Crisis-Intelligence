@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SudanPBIP"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ca9b331a-9640-45a0-a576-49b80b50c072"
+  }
+}

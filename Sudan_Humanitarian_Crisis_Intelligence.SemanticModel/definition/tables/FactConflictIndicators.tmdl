@@ -1,0 +1,140 @@
+/// Yale HRL conflict-related indicators; values retain source units.
+table FactConflictIndicators
+	lineageTag: e1681305-e66b-44d6-9c62-7a10f8415642
+
+	column IndicatorID
+		dataType: string
+		isKey
+		lineageTag: bf3f2352-2b85-4542-bb51-b88e11cebaca
+		summarizeBy: none
+		sourceColumn: IndicatorID
+
+	column SourceID
+		dataType: string
+		lineageTag: f5883dd5-c70c-419b-a918-ccd46420fa75
+		summarizeBy: none
+		sourceColumn: SourceID
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8652e286-65ad-4d59-90fd-6c4aadceab70
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: 0fac3c23-891e-4f56-8276-141b1cf0b040
+			defaultHierarchy: LocalDateTable_5377b8b0-40d8-4c69-95ac-70f846002c10.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d06d476d-80a6-422a-aac5-290b14ec411b
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: 007026af-f723-4325-a791-920527c15cad
+			defaultHierarchy: LocalDateTable_0315b4cf-7631-4eca-9f0e-f170bf5eb583.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateType
+		dataType: string
+		lineageTag: 8660cca9-6c12-4c71-9302-46d5481a16c3
+		summarizeBy: none
+		sourceColumn: DateType
+
+	column ObservationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8184847c-e346-4086-81ba-9dba0c48ced9
+		summarizeBy: none
+		sourceColumn: ObservationDate
+
+		variation Variation
+			isDefault
+			relationship: 8563a914-3f1e-4577-ae03-3dffba3c0000
+			defaultHierarchy: LocalDateTable_447eeaef-465f-4eef-a6ea-a38b43064999.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column State
+		dataType: string
+		lineageTag: 64ad39c7-8068-43ba-bd62-e90a16e34249
+		summarizeBy: none
+		sourceColumn: State
+
+	column StatePCode
+		dataType: string
+		isHidden
+		lineageTag: 8e09e76a-dd82-400c-a439-50053c147a0b
+		summarizeBy: none
+		sourceColumn: StatePCode
+
+	column Location
+		dataType: string
+		lineageTag: 2e199e03-042e-411a-abc4-b12db426984d
+		summarizeBy: none
+		sourceColumn: Location
+
+	column Locality
+		dataType: string
+		lineageTag: 3c2051df-f5f7-4c08-a661-148f0598fa89
+		summarizeBy: none
+		sourceColumn: Locality
+
+	column LocalityPCode
+		dataType: string
+		isHidden
+		lineageTag: df08eae7-7ce5-47be-aadc-c0d248dd04b4
+		summarizeBy: none
+		sourceColumn: LocalityPCode
+
+	column LocalityMatchStatus
+		dataType: string
+		lineageTag: 9fa11a66-d8a4-4464-8d0d-8d1389b68950
+		summarizeBy: none
+		sourceColumn: LocalityMatchStatus
+
+	column Indicator
+		dataType: string
+		lineageTag: a70a6acd-89f0-4b73-ba5a-41d194497094
+		summarizeBy: none
+		sourceColumn: Indicator
+
+	column Value
+		dataType: double
+		lineageTag: 4952aca3-7958-4c50-9631-d6838a44ac6f
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: 6b0adbe9-ac20-4e5e-a2cb-85b693c20903
+		summarizeBy: none
+		sourceColumn: Unit
+
+	partition FactConflictIndicators = m
+		mode: import
+		source =
+				let
+					    SourceWorkbook = Excel.Workbook(File.Contents(pDataFolder & "/" & "Yale HRL Conflict Events Dataset (2).xlsx"), null, true),
+					    SelectedSheet = SourceWorkbook{[Item="Conflict Indicators", Kind="Sheet"]}[Data],
+					    PromotedHeaders = Table.PromoteHeaders(SelectedSheet, [PromoteAllScalars=true]),
+					    RenamedColumns = Table.RenameColumns(PromotedHeaders, {{"Indicator ID", "IndicatorID"}, {"Source ID", "SourceID"}, {"Start Date", "StartDate"}, {"End Date", "EndDate"}, {"Date Type", "DateType"}, {"Observation Date", "ObservationDate"}, {"State Pcode", "StatePCode"}, {"Locality Pcode", "LocalityPCode"}, {"Locality Match Status", "LocalityMatchStatus"}}, MissingField.Ignore),
+					    TypedColumns = Table.TransformColumns(RenamedColumns, {{"IndicatorID", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"SourceID", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"DateType", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"State", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"StatePCode", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Location", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Locality", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"LocalityPCode", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"LocalityMatchStatus", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Indicator", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Unit", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"StartDate", each fnExcelDate(_), type date}, {"EndDate", each fnExcelDate(_), type date}, {"ObservationDate", each fnExcelDate(_), type date}, {"Value", each fnNumber(_), type number}}, null, MissingField.Ignore),
+					    Final = TypedColumns
+					in
+					    Final
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

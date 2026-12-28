@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection0c2d35f5f278a229db5ba41d",
+  "displayName": "Displacement & Returns",
+  "displayOption": "FitToWidth",
+  "height": 720,
+  "width": 1280
+}

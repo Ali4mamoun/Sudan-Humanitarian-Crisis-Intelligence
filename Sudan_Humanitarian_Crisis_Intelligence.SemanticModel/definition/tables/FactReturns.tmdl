@@ -1,0 +1,109 @@
+/// IOM DTM return estimates by locality and snapshot. The source uses Grand Total of IND.
+table FactReturns
+	lineageTag: 8816f9e2-c83e-4c27-b05f-93ee77f58cc0
+
+	column StateName
+		dataType: string
+		lineageTag: bb614a3a-d30a-4564-b768-6790e392520c
+		summarizeBy: none
+		sourceColumn: StateName
+
+	column StatePCode
+		dataType: string
+		isHidden
+		lineageTag: 09c09cbd-7e0c-4d38-9765-3377d41092f8
+		summarizeBy: none
+		sourceColumn: StatePCode
+
+	column Locality
+		dataType: string
+		lineageTag: cf4642d2-d9c7-4a54-aaea-179a44970663
+		summarizeBy: none
+		sourceColumn: Locality
+
+	column LocalityPCode
+		dataType: string
+		isHidden
+		lineageTag: d0e24791-81cf-46d0-a4ce-59cd5f3e2952
+		summarizeBy: none
+		sourceColumn: LocalityPCode
+
+	column Households
+		dataType: double
+		lineageTag: a386358b-3524-41e7-88a9-d82afa4e6338
+		summarizeBy: sum
+		sourceColumn: Households
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnedFromInternalDisplacement
+		dataType: double
+		lineageTag: ecfafba0-84b6-46f1-805c-70a907ad3bd6
+		summarizeBy: sum
+		sourceColumn: ReturnedFromInternalDisplacement
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnedFromOutsideSudan
+		dataType: double
+		lineageTag: dec00c49-9412-4e55-9cae-248147e36de0
+		summarizeBy: sum
+		sourceColumn: ReturnedFromOutsideSudan
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalReturnedIndividuals
+		dataType: double
+		lineageTag: 5ec0fe34-5c75-431e-8730-a2f0ab73e388
+		summarizeBy: sum
+		sourceColumn: TotalReturnedIndividuals
+
+		annotation SummarizationSetBy = Automatic
+
+	column CollectionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9f959008-ba41-4dc8-8385-7dd8e1ef5850
+		summarizeBy: none
+		sourceColumn: CollectionDate
+
+		variation Variation
+			isDefault
+			relationship: 326fcdda-6628-49ee-ad41-d47a30a9c70a
+			defaultHierarchy: LocalDateTable_18ffea84-e25c-4ec1-a9ef-698f2eb61e7e.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SnapshotNumber
+		dataType: double
+		lineageTag: 7e823cdd-4a86-4b09-ba70-87336f08dc7e
+		summarizeBy: sum
+		sourceColumn: SnapshotNumber
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Source
+		dataType: string
+		lineageTag: 6d1d2009-4b4f-4d71-a912-2e595a8f75c8
+		summarizeBy: none
+		sourceColumn: Source
+
+	partition FactReturns = m
+		mode: import
+		source =
+				let
+					    SourceWorkbook = Excel.Workbook(File.Contents(pDataFolder & "/" & "IOM Displacement and Return Dataset.xlsx"), null, true),
+					    SelectedSheet = SourceWorkbook{[Item="Dataset of Return", Kind="Sheet"]}[Data],
+					    PromotedHeaders = Table.PromoteHeaders(SelectedSheet, [PromoteAllScalars=true]),
+					    RenamedColumns = Table.RenameColumns(PromotedHeaders, {{"State of Return", "StateName"}, {"State PCode of Return", "StatePCode"}, {"Locality of Return", "Locality"}, {"Locality PCode of Return", "LocalityPCode"}, {"# IND Households", "Households"}, {"# IND Returned from Internal Displacement", "ReturnedFromInternalDisplacement"}, {"# IND Retuned from outside Sudan", "ReturnedFromOutsideSudan"}, {"Grand Total of IND", "TotalReturnedIndividuals"}, {"Date of Data Collection", "CollectionDate"}, {"Snapshot Number", "SnapshotNumber"}}, MissingField.Ignore),
+					    TypedColumns = Table.TransformColumns(RenamedColumns, {{"StateName", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"StatePCode", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Locality", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"LocalityPCode", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Source", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"CollectionDate", each fnExcelDate(_), type date}, {"Households", each fnNumber(_), type number}, {"ReturnedFromInternalDisplacement", each fnNumber(_), type number}, {"ReturnedFromOutsideSudan", each fnNumber(_), type number}, {"TotalReturnedIndividuals", each fnNumber(_), type number}, {"SnapshotNumber", each fnNumber(_), type number}}, null, MissingField.Ignore),
+					    Final = TypedColumns
+					in
+					    Final
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

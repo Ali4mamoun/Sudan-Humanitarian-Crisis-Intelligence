@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection06bc08727282338190e918ff",
+  "displayName": "Food Security – IPC",
+  "displayOption": "FitToWidth",
+  "height": 720,
+  "width": 1280
+}

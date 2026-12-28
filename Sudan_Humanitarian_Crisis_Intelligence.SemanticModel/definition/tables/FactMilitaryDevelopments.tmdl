@@ -1,0 +1,138 @@
+/// Yale HRL military development assessments.
+table FactMilitaryDevelopments
+	lineageTag: e20089f5-bcde-4ce8-93f4-6620f562c106
+
+	column DevelopmentID
+		dataType: string
+		isKey
+		lineageTag: 817e72f5-0ed0-4197-895b-caeece9fefc5
+		summarizeBy: none
+		sourceColumn: DevelopmentID
+
+	column SourceID
+		dataType: string
+		lineageTag: fb043e64-b769-40d2-a5d6-927631c8698e
+		summarizeBy: none
+		sourceColumn: SourceID
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e42e3fc9-088e-44ea-9bec-66da9b968fcd
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: ab1229ef-c1d8-45a3-8360-ebf97d8ea0d4
+			defaultHierarchy: LocalDateTable_7599f520-8848-409c-8bc1-54ee6e62304a.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 33916da3-4613-4106-81e7-a02cf8e033ea
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: 0a872044-e5d1-4b4f-9c87-bffefbc9f8f6
+			defaultHierarchy: LocalDateTable_24fca6fc-2a7e-421b-be5e-2e162101e25d.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateType
+		dataType: string
+		lineageTag: 5b524920-b92d-4bef-9998-52305332f4b2
+		summarizeBy: none
+		sourceColumn: DateType
+
+	column ObservationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4fb45a8d-11b2-4df2-9f2f-91c14495c7de
+		summarizeBy: none
+		sourceColumn: ObservationDate
+
+		variation Variation
+			isDefault
+			relationship: 7f0febff-296f-4860-a43b-3e53f371711f
+			defaultHierarchy: LocalDateTable_419770ef-2559-42e2-bc62-37f9c5956fea.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column State
+		dataType: string
+		lineageTag: cf4ebd1a-73b8-4d0e-b870-0a6015a6620c
+		summarizeBy: none
+		sourceColumn: State
+
+	column StatePCode
+		dataType: string
+		isHidden
+		lineageTag: c3a289df-b522-4737-aded-187c12da60e3
+		summarizeBy: none
+		sourceColumn: StatePCode
+
+	column Location
+		dataType: string
+		lineageTag: 1955fc80-44bc-4687-becf-1b30072d8d42
+		summarizeBy: none
+		sourceColumn: Location
+
+	column ADM2Locality
+		dataType: string
+		lineageTag: 4e7f3b0f-b9b8-46d0-9790-8241c0f65228
+		summarizeBy: none
+		sourceColumn: ADM2Locality
+
+	column LocalityPCode
+		dataType: string
+		isHidden
+		lineageTag: 603ed030-27b6-4086-89db-d66ff2e91c36
+		summarizeBy: none
+		sourceColumn: LocalityPCode
+
+	column LocalityMatchStatus
+		dataType: string
+		lineageTag: 5d0d3150-ec95-47dd-aca0-ada762482add
+		summarizeBy: none
+		sourceColumn: LocalityMatchStatus
+
+	column Indicator
+		dataType: string
+		lineageTag: e43423c9-5101-4196-8253-ec11778a8969
+		summarizeBy: none
+		sourceColumn: Indicator
+
+	column Actor
+		dataType: string
+		lineageTag: 9bd02389-cf18-4a4e-bca6-35a129e6a257
+		summarizeBy: none
+		sourceColumn: Actor
+
+	column Assessment
+		dataType: string
+		lineageTag: ac4c59f0-c930-478f-8c80-2ddd19b23b5e
+		summarizeBy: none
+		sourceColumn: Assessment
+
+	partition FactMilitaryDevelopments = m
+		mode: import
+		source =
+				let
+					    SourceWorkbook = Excel.Workbook(File.Contents(pDataFolder & "/" & "Yale HRL Conflict Events Dataset (2).xlsx"), null, true),
+					    SelectedSheet = SourceWorkbook{[Item="Military Developments", Kind="Sheet"]}[Data],
+					    PromotedHeaders = Table.PromoteHeaders(SelectedSheet, [PromoteAllScalars=true]),
+					    RenamedColumns = Table.RenameColumns(PromotedHeaders, {{"Indicator ID", "DevelopmentID"}, {"Source ID", "SourceID"}, {"Start Date", "StartDate"}, {"End Date", "EndDate"}, {"Date Type", "DateType"}, {"Observation Date", "ObservationDate"}, {"State Pcode", "StatePCode"}, {"ADM2 Locality", "ADM2Locality"}, {"Locality Pcode", "LocalityPCode"}, {"Locality Match Status", "LocalityMatchStatus"}}, MissingField.Ignore),
+					    TypedColumns = Table.TransformColumns(RenamedColumns, {{"DevelopmentID", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"SourceID", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"DateType", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"State", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"StatePCode", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Location", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"ADM2Locality", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"LocalityPCode", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"LocalityMatchStatus", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Indicator", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Actor", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Assessment", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"StartDate", each fnExcelDate(_), type date}, {"EndDate", each fnExcelDate(_), type date}, {"ObservationDate", each fnExcelDate(_), type date}}, null, MissingField.Ignore),
+					    Final = TypedColumns
+					in
+					    Final
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "b5e983ff710bc24778a3",
+  "position": {
+    "x": 629.628217349857,
+    "y": 239.16110581506194,
+    "z": 10000,
+    "height": 220,
+    "width": 608,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimState"
+                    }
+                  },
+                  "Property": "StateName"
+                }
+              },
+              "queryRef": "DimState.StateName",
+              "nativeQueryRef": "StateName",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "IPC Phase 1 People"
+                }
+              },
+              "queryRef": "_Measures.IPC Phase 1 People",
+              "nativeQueryRef": " Phase 1",
+              "displayName": " Phase 1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "IPC Phase 2 People"
+                }
+              },
+              "queryRef": "_Measures.IPC Phase 2 People",
+              "nativeQueryRef": " Phase 2",
+              "displayName": " Phase 2"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "IPC Phase 3 People"
+                }
+              },
+              "queryRef": "_Measures.IPC Phase 3 People",
+              "nativeQueryRef": " Phase 3",
+              "displayName": " Phase 3"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "IPC Phase 4 People"
+                }
+              },
+              "queryRef": "_Measures.IPC Phase 4 People",
+              "nativeQueryRef": " Phase 4",
+              "displayName": " Phase 4"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "IPC Phase 5 People"
+                }
+              },
+              "queryRef": "_Measures.IPC Phase 5 People",
+              "nativeQueryRef": " Phase 5",
+              "displayName": " Phase 5"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "IPC Phase 3 People"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'IPC Phase Distribution by State'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

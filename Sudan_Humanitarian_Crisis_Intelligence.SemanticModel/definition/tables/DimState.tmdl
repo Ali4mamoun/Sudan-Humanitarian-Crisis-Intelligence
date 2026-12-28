@@ -1,0 +1,32 @@
+/// State reference and PCode mapping based on the IOM dataset.
+table DimState
+	lineageTag: 1b26f559-f8fd-4af8-a387-65c647c53783
+
+	column StateName
+		dataType: string
+		lineageTag: e245332a-aec7-4c4c-b5b5-555cf8c40dd4
+		summarizeBy: none
+		sourceColumn: StateName
+
+	column StatePCode
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 67f21ef7-2ad6-4eb5-99fc-f03958c7e38e
+		summarizeBy: none
+		sourceColumn: StatePCode
+
+	partition DimState = m
+		mode: import
+		source =
+				let
+					    SourceCsv = Csv.Document(File.Contents(pDataFolder & "/Sudan_States.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					    PromotedHeaders = Table.PromoteHeaders(SourceCsv, [PromoteAllScalars=true]),
+					    TypedColumns = Table.TransformColumnTypes(PromotedHeaders, {{"StateName", type text}, {"StatePCode", type text}})
+					in
+					    TypedColumns
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

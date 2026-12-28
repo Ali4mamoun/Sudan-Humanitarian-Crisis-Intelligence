@@ -1,0 +1,202 @@
+/// IPC analysis by state, locality, round and period. Periods must not be summed together.
+table FactIPC
+	lineageTag: 97003ff4-1d25-48ed-bfd7-20dece878290
+
+	column AnalysisRound
+		dataType: string
+		lineageTag: 2a438129-ade4-4b0f-9fd1-937b6acb1d9e
+		summarizeBy: none
+		sourceColumn: AnalysisRound
+
+	column AnalysisDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 994cb061-474a-4481-802c-b287477f4cd7
+		summarizeBy: none
+		sourceColumn: AnalysisDate
+
+		variation Variation
+			isDefault
+			relationship: 6bfbd3ac-c7ef-438e-9a17-3f58e145a067
+			defaultHierarchy: LocalDateTable_57131499-df93-4a80-b7d3-6c760e5f81a7.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column State
+		dataType: string
+		lineageTag: ddf0092f-f854-4c6a-9899-d32aa6505bc7
+		summarizeBy: none
+		sourceColumn: State
+
+	column StatePCode
+		dataType: string
+		isHidden
+		lineageTag: f0b3831b-2b9c-427f-a5fb-0f9eceb3bd49
+		summarizeBy: none
+		sourceColumn: StatePCode
+
+	column LocalityLevel3
+		dataType: string
+		lineageTag: efd99b70-d111-4820-93e1-07b167ec58e4
+		summarizeBy: none
+		sourceColumn: LocalityLevel3
+
+	column Locality
+		dataType: string
+		lineageTag: 8f74855f-0d71-47ef-84cd-cd707e9a8a9a
+		summarizeBy: none
+		sourceColumn: Locality
+
+	column Period
+		dataType: string
+		lineageTag: cbfb118d-c794-4dcc-bc15-13ce29efc19e
+		summarizeBy: none
+		sourceColumn: Period
+
+	column PeriodStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bef81c28-a9dd-422b-804b-2ca53fefd9a2
+		summarizeBy: none
+		sourceColumn: PeriodStart
+
+		variation Variation
+			isDefault
+			relationship: 4a44dd55-038f-4d95-8c56-de5e9fc175ec
+			defaultHierarchy: LocalDateTable_13d24f08-e4b8-451d-93f5-143d4eb7f730.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PeriodEnd
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ceb8e453-3253-48d3-819b-812f18bf02c4
+		summarizeBy: none
+		sourceColumn: PeriodEnd
+
+		variation Variation
+			isDefault
+			relationship: a3ae9ffd-97ee-416e-b705-53d89921a5f2
+			defaultHierarchy: LocalDateTable_f36c0eaf-6cd6-4edf-af64-d6ac6c0bedae.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Phase1
+		dataType: double
+		lineageTag: fdbbc5f6-e313-4e44-863b-ab283e389118
+		summarizeBy: sum
+		sourceColumn: Phase1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase2
+		dataType: double
+		lineageTag: f582d629-2cf6-4955-81e0-8cd27321b526
+		summarizeBy: sum
+		sourceColumn: Phase2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase3
+		dataType: double
+		lineageTag: 71757f17-c6da-4f12-84d7-388d38bd0893
+		summarizeBy: sum
+		sourceColumn: Phase3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase4
+		dataType: double
+		lineageTag: 3e38f1ac-44f8-43cc-b9fd-a96d2f340efc
+		summarizeBy: sum
+		sourceColumn: Phase4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase5
+		dataType: double
+		lineageTag: e32c5e11-7b66-4236-b265-68625d9d1e9d
+		summarizeBy: sum
+		sourceColumn: Phase5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase3Plus
+		dataType: double
+		lineageTag: 19d2331c-7ab9-4bc4-90be-b3d2cf38e34d
+		summarizeBy: sum
+		sourceColumn: Phase3Plus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase3PlusPct
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: 79a5b886-f5ef-41a5-87cf-1e8b5ca73c9d
+		summarizeBy: sum
+		sourceColumn: Phase3PlusPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column PopulationAnalyzed
+		dataType: double
+		lineageTag: 7eb5dc0d-314b-4723-9bda-8e9158d9e41f
+		summarizeBy: sum
+		sourceColumn: PopulationAnalyzed
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coverage
+		dataType: string
+		lineageTag: 57cc0f86-c646-4357-805d-a92db6e1d177
+		summarizeBy: none
+		sourceColumn: Coverage
+
+	column AssessmentStatus
+		dataType: string
+		lineageTag: d1a506bf-3e12-4041-80b2-6fc1584f7a64
+		summarizeBy: none
+		sourceColumn: AssessmentStatus
+
+	column Source
+		dataType: string
+		lineageTag: a30b97b8-a6ad-4458-9bb6-42cf20a30822
+		summarizeBy: none
+		sourceColumn: Source
+
+	column Column20
+		dataType: string
+		lineageTag: 6a4c2985-6d1c-45fe-9d03-0c352e12c02e
+		summarizeBy: none
+		sourceColumn: Column20
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column21
+		dataType: string
+		lineageTag: b9c582fe-286e-4cb6-8fd3-e57025331b00
+		summarizeBy: none
+		sourceColumn: Column21
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactIPC = m
+		mode: import
+		source =
+				let
+					    SourceWorkbook = Excel.Workbook(File.Contents(pDataFolder & "/" & "IPC Food Insecurity Dataset.xlsx"), null, true),
+					    SelectedSheet = SourceWorkbook{[Item="IPC_Dataset", Kind="Sheet"]}[Data],
+					    PromotedHeaders = Table.PromoteHeaders(SelectedSheet, [PromoteAllScalars=true]),
+					    RenamedColumns = Table.RenameColumns(PromotedHeaders, {{"Analysis Round", "AnalysisRound"}, {"Analysis Date", "AnalysisDate"}, {"Locality 3", "LocalityLevel3"}, {"Period Start", "PeriodStart"}, {"Period End", "PeriodEnd"}, {"Phase 1", "Phase1"}, {"Phase 2", "Phase2"}, {"Phase 3", "Phase3"}, {"Phase 4", "Phase4"}, {"Phase 5", "Phase5"}, {"Phase 3+", "Phase3Plus"}, {"Phase 3+ %", "Phase3PlusPct"}, {"Population Analyzed", "PopulationAnalyzed"}, {"Assessment Status", "AssessmentStatus"}}, MissingField.Ignore),
+					    TypedColumns = Table.TransformColumns(RenamedColumns, {{"AnalysisRound", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"State", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"LocalityLevel3", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Locality", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Period", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Coverage", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"AssessmentStatus", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Source", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"AnalysisDate", each fnExcelDate(_), type date}, {"PeriodStart", each fnExcelDate(_), type date}, {"PeriodEnd", each fnExcelDate(_), type date}, {"Phase1", each fnNumber(_), type number}, {"Phase2", each fnNumber(_), type number}, {"Phase3", each fnNumber(_), type number}, {"Phase4", each fnNumber(_), type number}, {"Phase5", each fnNumber(_), type number}, {"Phase3Plus", each fnNumber(_), type number}, {"Phase3PlusPct", each fnNumber(_), type number}, {"PopulationAnalyzed", each fnNumber(_), type number}}, null, MissingField.Ignore),
+					    StateNormalized = Table.TransformColumns(TypedColumns, {{"State", each if _ = "Al Jazirah" then "Aj Jazirah" else _, type text}}),
+					    StateJoined = Table.NestedJoin(StateNormalized, {"State"}, DimState, {"StateName"}, "StateLookup", JoinKind.LeftOuter),
+					    StateExpanded = Table.ExpandTableColumn(StateJoined, "StateLookup", {"StatePCode"}, {"StatePCode"}),
+					    Final = StateExpanded
+					in
+					    Final
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

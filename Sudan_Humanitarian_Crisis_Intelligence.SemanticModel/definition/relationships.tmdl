@@ -1,0 +1,111 @@
+relationship e8e771aeb9981a6656266fab4e7e39d0
+	fromColumn: FactConflictEvents.StatePCode
+	toColumn: DimState.StatePCode
+
+relationship acc7a50e778cc1bb271cc75652400dd1
+	fromColumn: FactConflictIndicators.StatePCode
+	toColumn: DimState.StatePCode
+
+relationship 845500abdc36cef8d14664b2aee603c4
+	fromColumn: FactMilitaryDevelopments.StatePCode
+	toColumn: DimState.StatePCode
+
+relationship 4a46679fb29a67e15625f4a3406c17da
+	fromColumn: FactIPC.StatePCode
+	toColumn: DimState.StatePCode
+
+relationship 4ad6ad55107ec8fc91b8fc823488fa37
+	fromColumn: FactDisplacement.StatePCode
+	toColumn: DimState.StatePCode
+
+relationship ee03fa70509c16223aaabc496ec2cf16
+	fromColumn: FactReturns.StatePCode
+	toColumn: DimState.StatePCode
+
+relationship 03eed59922649acf878690d5953c5b4b
+	fromColumn: FactConflictEvents.SourceID
+	toColumn: DimEventSources.SourceID
+
+relationship 6ea9e503083b15b962fc0f5225634524
+	fromColumn: FactConflictIndicators.SourceID
+	toColumn: DimEventSources.SourceID
+
+relationship 2e3f062554b83dfb9b3a4f54d5887306
+	fromColumn: FactMilitaryDevelopments.SourceID
+	toColumn: DimEventSources.SourceID
+
+relationship c77882c9-0a46-4fcb-bb3c-aaa915ed0e4d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimEventSources.PublicationDate
+	toColumn: LocalDateTable_ed3d8eca-4fc2-4a00-a649-14e7c8716737.Date
+
+relationship 6d9663f5-028f-48db-8f4f-225ccb2dade2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactConflictEvents.StartDate
+	toColumn: LocalDateTable_5f48c54e-8865-4bea-b037-f4cca3871dcb.Date
+
+relationship e5c78cb3-485e-4e57-bcf3-64dc3cc5cedc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactConflictEvents.EndDate
+	toColumn: LocalDateTable_595c724e-3c90-43c2-a350-8204f0c13489.Date
+
+relationship 855babbd-5e13-49c5-8f32-5435265698af
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactConflictEvents.ObservationDate
+	toColumn: LocalDateTable_fceaa94a-c06f-459f-909b-05cd1028df38.Date
+
+relationship 0fac3c23-891e-4f56-8276-141b1cf0b040
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactConflictIndicators.StartDate
+	toColumn: LocalDateTable_5377b8b0-40d8-4c69-95ac-70f846002c10.Date
+
+relationship 007026af-f723-4325-a791-920527c15cad
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactConflictIndicators.EndDate
+	toColumn: LocalDateTable_0315b4cf-7631-4eca-9f0e-f170bf5eb583.Date
+
+relationship 8563a914-3f1e-4577-ae03-3dffba3c0000
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactConflictIndicators.ObservationDate
+	toColumn: LocalDateTable_447eeaef-465f-4eef-a6ea-a38b43064999.Date
+
+relationship 95901825-78ee-4331-9790-5fc47aa404ea
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactDisplacement.CollectionDate
+	toColumn: LocalDateTable_34ea4798-0bec-4cdd-9db8-8812a10943e1.Date
+
+relationship 6bfbd3ac-c7ef-438e-9a17-3f58e145a067
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactIPC.AnalysisDate
+	toColumn: LocalDateTable_57131499-df93-4a80-b7d3-6c760e5f81a7.Date
+
+relationship 4a44dd55-038f-4d95-8c56-de5e9fc175ec
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactIPC.PeriodStart
+	toColumn: LocalDateTable_13d24f08-e4b8-451d-93f5-143d4eb7f730.Date
+
+relationship a3ae9ffd-97ee-416e-b705-53d89921a5f2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactIPC.PeriodEnd
+	toColumn: LocalDateTable_f36c0eaf-6cd6-4edf-af64-d6ac6c0bedae.Date
+
+relationship ab1229ef-c1d8-45a3-8360-ebf97d8ea0d4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactMilitaryDevelopments.StartDate
+	toColumn: LocalDateTable_7599f520-8848-409c-8bc1-54ee6e62304a.Date
+
+relationship 0a872044-e5d1-4b4f-9c87-bffefbc9f8f6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactMilitaryDevelopments.EndDate
+	toColumn: LocalDateTable_24fca6fc-2a7e-421b-be5e-2e162101e25d.Date
+
+relationship 7f0febff-296f-4860-a43b-3e53f371711f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactMilitaryDevelopments.ObservationDate
+	toColumn: LocalDateTable_419770ef-2559-42e2-bc62-37f9c5956fea.Date
+
+relationship 326fcdda-6628-49ee-ad41-d47a30a9c70a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReturns.CollectionDate
+	toColumn: LocalDateTable_18ffea84-e25c-4ec1-a9ef-698f2eb61e7e.Date
+

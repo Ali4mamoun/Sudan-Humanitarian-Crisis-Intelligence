@@ -1,0 +1,131 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 176.66666666666666,
+        "y": 461.11111111111109
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1046.9259999860849,
+            "y": 463.30491333837153
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 539.66727344539049
+          },
+          "nodeIndex": "DimEventSources",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 461.77075944493197,
+            "y": 655.30454394211779
+          },
+          "nodeIndex": "DimState",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 393.43496329004927,
+            "y": 303.64546675529857
+          },
+          "nodeIndex": "FactConflictEvents",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 175.4109058918213,
+            "y": 792.86655765871672
+          },
+          "nodeIndex": "FactConflictIndicators",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 525.88206095871817,
+            "y": 880.60982667674307
+          },
+          "nodeIndex": "FactDisplacement",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 764.12809977068082,
+            "y": 302.94256551119656
+          },
+          "nodeIndex": "FactIPC",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 574.51716579814342,
+            "y": 0
+          },
+          "nodeIndex": "FactMilitaryDevelopments",
+          "nodeLineageTag": "e20089f5-bcde-4ce8-93f4-6620f562c106",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 812.92599998608512,
+            "y": 656.70917354036567
+          },
+          "nodeIndex": "FactReturns",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 90,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

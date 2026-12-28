@@ -1,0 +1,93 @@
+/// IOM DTM internal displacement estimates by locality and snapshot.
+table FactDisplacement
+	lineageTag: 6ce59a9c-1a2f-4985-ace3-828384309184
+
+	column StateName
+		dataType: string
+		lineageTag: 76da490a-ee35-4eea-8f1a-ecab356d79b5
+		summarizeBy: none
+		sourceColumn: StateName
+
+	column StatePCode
+		dataType: string
+		isHidden
+		lineageTag: a49fc1e5-bf13-4ee5-915e-c9300886c260
+		summarizeBy: none
+		sourceColumn: StatePCode
+
+	column Locality
+		dataType: string
+		lineageTag: 3bdcf784-7ad7-4e52-b920-b61c5d49f17b
+		summarizeBy: none
+		sourceColumn: Locality
+
+	column LocalityPCode
+		dataType: string
+		isHidden
+		lineageTag: 4d94821a-1685-459b-97d6-4552c8cbcad4
+		summarizeBy: none
+		sourceColumn: LocalityPCode
+
+	column IDPIndividuals
+		dataType: double
+		lineageTag: 5738e32f-a4ab-4f8b-b0ce-4adb2807ccec
+		summarizeBy: sum
+		sourceColumn: IDPIndividuals
+
+		annotation SummarizationSetBy = Automatic
+
+	column IDPHouseholds
+		dataType: double
+		lineageTag: 8e54e5e2-b7ff-4e50-bd7f-dfa156b7e328
+		summarizeBy: sum
+		sourceColumn: IDPHouseholds
+
+		annotation SummarizationSetBy = Automatic
+
+	column CollectionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8acd3747-77f2-42fb-ab23-288baad583d9
+		summarizeBy: none
+		sourceColumn: CollectionDate
+
+		variation Variation
+			isDefault
+			relationship: 95901825-78ee-4331-9790-5fc47aa404ea
+			defaultHierarchy: LocalDateTable_34ea4798-0bec-4cdd-9db8-8812a10943e1.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SnapshotNumber
+		dataType: double
+		lineageTag: 2e962466-51ba-4daa-8d90-ad7db61eee76
+		summarizeBy: sum
+		sourceColumn: SnapshotNumber
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Source
+		dataType: string
+		lineageTag: f53ae79b-96bd-404a-ac22-e4558d8c4c44
+		summarizeBy: none
+		sourceColumn: Source
+
+	partition FactDisplacement = m
+		mode: import
+		source =
+				let
+					    SourceWorkbook = Excel.Workbook(File.Contents(pDataFolder & "/" & "IOM Displacement and Return Dataset.xlsx"), null, true),
+					    SelectedSheet = SourceWorkbook{[Item="Dataset of Displacement", Kind="Sheet"]}[Data],
+					    PromotedHeaders = Table.PromoteHeaders(SelectedSheet, [PromoteAllScalars=true]),
+					    RenamedColumns = Table.RenameColumns(PromotedHeaders, {{"State Of Displacement", "StateName"}, {"State PCode of Displacement", "StatePCode"}, {"Locality of Displacement ", "Locality"}, {"Locality PCode of Displacement", "LocalityPCode"}, {"# IDP Individuals  ", "IDPIndividuals"}, {"# IDP Households ", "IDPHouseholds"}, {"Date of Data Collection", "CollectionDate"}, {"Snapshot Number", "SnapshotNumber"}}, MissingField.Ignore),
+					    TypedColumns = Table.TransformColumns(RenamedColumns, {{"StateName", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"StatePCode", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Locality", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"LocalityPCode", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"Source", each if _ = null then null else let t = Text.Trim(Text.From(_)) in if t = "" or Text.Upper(t) = "NAN" then null else t, type text}, {"CollectionDate", each fnExcelDate(_), type date}, {"IDPIndividuals", each fnNumber(_), type number}, {"IDPHouseholds", each fnNumber(_), type number}, {"SnapshotNumber", each fnNumber(_), type number}}, null, MissingField.Ignore),
+					    Final = TypedColumns
+					in
+					    Final
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
