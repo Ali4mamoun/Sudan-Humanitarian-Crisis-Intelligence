@@ -91,6 +91,7 @@ The model contains nine relationships and 19 DAX measures.
 - Power Query (M)
 - DAX (Data Analysis Expressions)
 - Microsoft Excel
+- Python Programming Language (Pandas Library)
 - Git & GitHub
 
 ## Project Structure
@@ -98,9 +99,10 @@ The model contains nine relationships and 19 DAX measures.
 ```text
 Sudan-Humanitarian-Crisis-Intelligence/
 │
+├── .gitignore
 ├── Sudan_Humanitarian_Crisis_Intelligence.pbip
-├── Sudan_Humanitarian_Crisis_Intelligence.Report/
-├── Sudan_Humanitarian_Crisis_Intelligence.SemanticModel/
+├── DAX_Measures_Reference.dax
+├── project_inventory.json
 │
 ├── DataSources/
 │   ├── Yale HRL Conflict Events Dataset.xlsx
@@ -108,11 +110,9 @@ Sudan-Humanitarian-Crisis-Intelligence/
 │   ├── IOM Displacement and Return Dataset.xlsx
 │   └── Sudan_States.csv
 │
-├── DAX_Measures_Reference.dax
-├── project_inventory.json
-├── README.md
-├── README_AR.md
-└── .gitignore
+├── Sudan_Humanitarian_Crisis_Intelligence.Report/
+├── Sudan_Humanitarian_Crisis_Intelligence.SemanticModel/
+└── README.md
 ```
 
 ## How to Open the Project
@@ -144,4 +144,4 @@ It also highlights how publicly available humanitarian information can be transf
 
 **Project Category:** Data Analytics | Humanitarian Intelligence | Business Intelligence
 
-**Primary Tool:** Microsoft Power BI
+**Primary Tools:** Microsoft Power BI, Microsoft Excel, and Ptyhon.
